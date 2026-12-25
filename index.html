@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDY HUB — Quản lý học tập</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#17223a;--line:#26334d;--text:#edf2ff;--muted:#91a0bb;--accent:#8b9cff;--cyan:#62d6d0;--yellow:#f5c96b;--red:#ff8585;--green:#7cdda5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1a2750 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.sidebar{padding:28px 18px;border-right:1px solid var(--line);background:#0d1426}.brand{font-weight:850;font-size:21px;letter-spacing:.5px;margin:0 10px 8px}.brand span{color:var(--accent)}.tagline{font-size:12px;color:var(--muted);margin:0 10px 34px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:var(--muted);padding:12px 14px;border-radius:12px;text-align:left}.nav button.active,.nav button:hover{background:#202c49;color:var(--text)}.nav b{display:inline-block;width:27px;color:var(--accent)}.side-note{position:sticky;top:calc(100vh - 115px);margin:45px 8px 0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:12px}
+main{padding:32px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}.top h1{font-size:clamp(25px,3vw,34px);margin:4px 0}.sub{color:var(--muted);margin:0}.today{color:var(--muted);font-size:13px;text-align:right}.view{display:none}.view.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.card,.stat{background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:17px;padding:19px}.stat .label{font-size:12px;color:var(--muted)}.stat .value{font-size:27px;font-weight:800;margin-top:6px}.stat .hint{font-size:12px;color:var(--muted);margin-top:3px}.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h2{font-size:17px;margin:0}.btn{padding:10px 14px;border-radius:10px;background:var(--accent);color:#10162b;font-weight:750}.btn.secondary{background:#25314e;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#4a2733;color:#ffb2b2}.btn.small{padding:6px 9px;font-size:12px}.task-list{display:grid;gap:9px}.task{display:flex;align-items:flex-start;gap:11px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}.task input{margin-top:5px;accent-color:var(--cyan);width:16px;height:16px}.task-main{flex:1;min-width:0}.task-title{font-weight:650}.task.done .task-title{text-decoration:line-through;color:var(--muted)}.task-meta{font-size:12px;color:var(--muted);margin-top:3px}.pill{display:inline-flex;padding:3px 8px;border-radius:20px;font-size:11px;background:#293653;color:#c9d5ff;margin-left:5px}.pill.high{background:#492b36;color:#ffaaaa}.pill.medium{background:#493d28;color:#f6d28b}.pill.low{background:#203e3a;color:#9be6c6}.empty{color:var(--muted);text-align:center;padding:30px 10px}.progress{height:9px;background:#26334d;border-radius:20px;overflow:hidden;margin:13px 0 8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:20px}.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.schedule{display:grid;gap:9px}.lesson{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}.time{color:var(--cyan);font-weight:750;font-size:13px}.lesson strong{display:block}.lesson small{color:var(--muted)}.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px}.quick strong{display:block;font-size:20px}.quick small{color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.field{background:#0d1527;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;min-width:0;width:100%}.toolbar .field{width:auto;flex:1;min-width:160px}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:520px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:600}.table td{color:#e1e8fa}.subject-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.subject{padding:16px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}.subject h3{margin:0 0 5px}.subject p{margin:0;color:var(--muted);font-size:12px}.subject .progress{margin-bottom:0}.calendar-note{color:var(--muted);font-size:13px;margin-bottom:12px}
+.modal-backdrop{position:fixed;inset:0;background:#050914bb;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.show{display:flex}.modal{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 70px #0008}.modal h2{margin:0 0 17px}.form-grid{display:grid;gap:12px}.form-grid label{font-size:12px;color:var(--muted);display:grid;gap:6px}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.toast{position:fixed;bottom:20px;right:20px;background:#1d3c36;color:#a9f0d1;padding:12px 16px;border-radius:12px;display:none;z-index:20}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{padding:14px 16px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:inline-block;margin:0 14px 0 0}.tagline{display:none}.nav{display:flex;overflow:auto;margin-top:12px}.nav button{white-space:nowrap;padding:9px 12px}.side-note{display:none}.stats{grid-template-columns:repeat(2,1fr)}main{padding-top:22px}}
+@media(max-width:650px){.layout{grid-template-columns:1fr}.subject-grid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.today{max-width:115px}.stat .value{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">STUDY<span>HUB</span></div><p class="tagline">Your space to stay on track.</p>
+  <nav class="nav">
+    <button class="active" data-view="dashboard"><b>⌂</b>Tổng quan</button>
+    <button data-view="tasks"><b>✓</b>Nhiệm vụ</button>
+    <button data-view="timetable"><b>▦</b>Thời khóa biểu</button>
+    <button data-view="subjects"><b>◈</b>Môn học</button>
+    <button data-view="exams"><b>◷</b>Lịch kiểm tra</button>
+  </nav>
+  <div class="side-note">✦ Học từng chút một, tiến bộ mỗi ngày.<br><br>Dữ liệu được lưu trên trình duyệt của bạn.</div>
+</aside>
+<main>
+<header class="top">
+ <div><div class="eyebrow">STUDENT WORKSPACE</div><h1 id="greeting">Chào bạn, hôm nay thế nào?</h1><p class="sub">Một kế hoạch rõ ràng giúp việc học nhẹ nhàng hơn.</p></div>
+ <div class="today" id="today"></div>
+</header>
+
+<section class="view active" id="dashboard">
+ <div class="stats">
+  <div class="stat"><div class="label">Nhiệm vụ cần làm</div><div class="value" id="statTasks">0</div><div class="hint">Đang chờ bạn hoàn thành</div></div>
+  <div class="stat"><div class="label">Đã hoàn thành</div><div class="value" id="statDone">0</div><div class="hint">Tiến độ hôm nay</div></div>
+  <div class="stat"><div class="label">Bài kiểm tra sắp tới</div><div class="value" id="statExams">0</div><div class="hint">Trong 14 ngày tới</div></div>
+  <div class="stat"><div class="label">Môn đang theo dõi</div><div class="value" id="statSubjects">0</div><div class="hint">Danh sách môn học</div></div>
+ </div>
+ <div class="layout">
+  <div class="card">
+   <div class="section-head"><h2>Việc cần ưu tiên</h2><button class="btn small" onclick="openTask()">+ Thêm việc</button></div>
+   <div class="task-list" id="dashboardTasks"></div>
+  </div>
+  <div class="card">
+   <div class="section-head"><h2>Mục tiêu hôm nay</h2><span class="pill">Daily focus</span></div>
+   <div style="font-size:30px;font-weight:800" id="dailyPercent">0%</div>
+   <div class="progress"><span id="dailyBar" style="width:0%"></span></div>
+   <div class="progress-row"><span>Tiến độ hoàn thành</span><span id="dailyCount">0/0 việc</span></div>
+   <div style="height:18px"></div>
+   <div class="section-head"><h2>Học nhanh</h2></div>
+   <div class="quick-grid">
+    <div class="quick"><strong id="quickSubjects">0</strong><small>Môn học</small></div>
+    <div class="quick"><strong id="quickExams">0</strong><small>Lịch kiểm tra</small></div>
+   </div>
+  </div>
+  <div class="card">
+   <div class="section-head"><h2>Lịch học hôm nay</h2><button class="btn secondary small" onclick="showView('timetable')">Xem lịch</button></div>
+   <div class="schedule" id="todaySchedule"></div>
+  </div>
+  <div class="card">
+   <div class="section-head"><h2>Kiểm tra sắp tới</h2><button class="btn secondary small" onclick="showView('exams')">Xem tất cả</button></div>
+   <div id="upcomingExams"></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="tasks">
+ <div class="section-head"><div><h2>Nhiệm vụ học tập</h2><p class="sub">Theo dõi bài tập, dự án và việc cần ôn.</p></div><button class="btn" onclick="openTask()">+ Thêm nhiệm vụ</button></div>
+ <div class="toolbar"><input class="field" id="taskSearch" placeholder="Tìm nhiệm vụ..." oninput="renderTasks()"><select class="field" id="taskFilter" onchange="renderTasks()"><option value="all">Tất cả trạng thái</option><option value="todo">Chưa hoàn thành</option><option value="done">Đã hoàn thành</option></select></div>
+ <div class="card"><div class="task-list" id="allTasks"></div></div>
+</section>
+
+<section class="view" id="timetable">
+ <div class="section-head"><div><h2>Thời khóa biểu</h2><p class="sub">Lịch học trong tuần của bạn.</p></div><button class="btn" onclick="openLesson()">+ Thêm tiết học</button></div>
+ <div class="toolbar"><select class="field" id="dayFilter" onchange="renderTimetable()"><option value="all">Cả tuần</option><option>Thứ 2</option><option>Thứ 3</option><option>Thứ 4</option><option>Thứ 5</option><option>Thứ 6</option><option>Thứ 7</option><option>Chủ nhật</option></select></div>
+ <div class="card"><div class="schedule" id="allLessons"></div></div>
+</section>
+
+<section class="view" id="subjects">
+ <div class="section-head"><div><h2>Môn học của tôi</h2><p class="sub">Theo dõi mục tiêu và ghi chú từng môn.</p></div><button class="btn" onclick="openSubject()">+ Thêm môn</button></div>
+ <div class="subject-grid" id="subjectGrid"></div>
+</section>
+
+<section class="view" id="exams">
+ <div class="section-head"><div><h2>Lịch kiểm tra</h2><p class="sub">Chủ động chuẩn bị, không để sát ngày mới ôn.</p></div><button class="btn" onclick="openExam()">+ Thêm lịch</button></div>
+ <div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Môn học</th><th>Nội dung</th><th>Ngày kiểm tra</th><th>Còn lại</th><th></th></tr></thead><tbody id="examRows"></tbody></table></div></div>
+</section>
+</main></div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const load=(k,f)=>{try{return JSON.parse(localStorage.getItem('studyhub_'+k))??f}catch{return f}};
+let tasks=load('tasks',[
+{id:1,title:'Hoàn thành bài tập Toán',subject:'Toán',due:todayISO(),priority:'high',done:false},
+{id:2,title:'Ôn từ vựng tiếng Anh',subject:'Tiếng Anh',due:todayISO(),priority:'medium',done:false},
+{id:3,title:'Đọc lại ghi chú Sinh học',subject:'Sinh học',due:todayISO(),priority:'low',done:true}
+]);
+let lessons=load('lessons',[
+{id:1,day:'Thứ 2',time:'07:00',end:'07:45',subject:'Toán',room:'Phòng 11A'},
+{id:2,day:'Thứ 2',time:'08:00',end:'08:45',subject:'Ngữ văn',room:'Phòng 11A'},
+{id:3,day:'Thứ 2',time:'09:00',end:'09:45',subject:'Tiếng Anh',room:'Phòng 11A'},
+{id:4,day:'Thứ 3',time:'07:00',end:'07:45',subject:'Sinh học',room:'Phòng 11A'},
+{id:5,day:'Thứ 4',time:'08:00',end:'08:45',subject:'Vật lý',room:'Phòng 11A'}
+]);
+let subjects=load('subjects',[
+{id:1,name:'Toán',goal:'Nắm chắc kiến thức nền tảng',progress:65},
+{id:2,name:'Ngữ văn',goal:'Luyện đọc hiểu và viết',progress:55},
+{id:3,name:'Tiếng Anh',goal:'Mở rộng từ vựng',progress:70},
+{id:4,name:'Sinh học',goal:'Ôn tập theo sơ đồ',progress:60},
+{id:5,name:'Vật lý',goal:'Luyện bài tập vận dụng',progress:45},
+{id:6,name:'Lịch sử',goal:'Hệ thống hóa sự kiện',progress:50}
+]);
+let exams=load('exams',[
+{id:1,subject:'Toán',content:'Kiểm tra chương hàm số',date:addDays(5)},
+{id:2,subject:'Sinh học',content:'Kiểm tra 15 phút',date:addDays(9)}
+]);
+function addDays(n){let d=new Date();d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function save(){localStorage.setItem('studyhub_tasks',JSON.stringify(tasks));localStorage.setItem('studyhub_lessons',JSON.stringify(lessons));localStorage.setItem('studyhub_subjects',JSON.stringify(subjects));localStorage.setItem('studyhub_exams',JSON.stringify(exams));renderAll()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtDate(s){if(!s)return '';return new Date(s+'T00:00:00').toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'})}
+function daysLeft(s){return Math.ceil((new Date(s+'T00:00:00')-new Date(todayISO()+'T00:00:00'))/86400000)}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function taskHTML(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><div class="task-main"><div class="task-title">${escapeHTML(t.title)} <span class="pill ${t.priority}">${t.priority==='high'?'Ưu tiên cao':t.priority==='medium'?'Trung bình':'Thấp'}</span></div><div class="task-meta">${escapeHTML(t.subject||'Chưa phân môn')} · Hạn: ${fmtDate(t.due)}</div></div><button class="btn secondary small" onclick="editTask(${t.id})">Sửa</button><button class="btn danger small" onclick="deleteTask(${t.id})">×</button></div>`}
+function renderTasks(){let q=(document.getElementById('taskSearch')?.value||'').toLowerCase(),f=document.getElementById('taskFilter')?.value||'all';let arr=tasks.filter(t=>(t.title+' '+t.subject).toLowerCase().includes(q)&&(f==='all'||(f==='done'?t.done:!t.done))).sort((a,b)=>Number(a.done)-Number(b.done));document.getElementById('allTasks').innerHTML=arr.length?arr.map(taskHTML).join(''):'<div class="empty">Chưa có nhiệm vụ phù hợp. Hãy thêm một việc mới nhé!</div>'}
+function toggleTask(id){let t=tasks.find(x=>x.id===id);if(t)t.done=!t.done;save();toast(t.done?'Đã đánh dấu hoàn thành':'Đã cập nhật nhiệm vụ')}
+function deleteTask(id){if(confirm('Xóa nhiệm vụ này?')){tasks=tasks.filter(t=>t.id!==id);save()}}
+function openModal(content){document.getElementById('modalContent').innerHTML=content;document.getElementById('modalBackdrop').classList.add('show')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}
+function openTask(id=null){let t=tasks.find(x=>x.id===id)||{title:'',subject:'',due:todayISO(),priority:'medium'};openModal(`<h2>${id?'Chỉnh sửa':'Thêm'} nhiệm vụ</h2><form class="form-grid" onsubmit="saveTask(event,${id||'null'})"><label>Tên nhiệm vụ<input class="field" name="title" required value="${escapeHTML(t.title)}" placeholder="Ví dụ: Làm bài tập Toán"></label><label>Môn học<input class="field" name="subject" value="${escapeHTML(t.subject)}" placeholder="Ví dụ: Toán"></label><label>Hạn hoàn thành<input class="field" type="date" name="due" value="${t.due}" required></label><label>Mức độ ưu tiên<select class="field" name="priority"><option value="high" ${t.priority==='high'?'selected':''}>Cao</option><option value="medium" ${t.priority==='medium'?'selected':''}>Trung bình</option><option value="low" ${t.priority==='low'?'selected':''}>Thấp</option></select></label><div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Hủy</button><button class="btn">Lưu nhiệm vụ</button></div></form>`)}
+function editTask(id){openTask(id)}
+function saveTask(e,id){e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(id){Object.assign(tasks.find(t=>t.id===id),d)}else tasks.push({id:Date.now(),...d,done:false});closeModal();save();toast('Đã lưu nhiệm vụ')}
+function openLesson(){openModal(`<h2>Thêm tiết học</h2><form class="form-grid" onsubmit="saveLesson(event)"><label>Môn học<input class="field" name="subject" required placeholder="Ví dụ: Hóa học"></label><label>Thứ<select class="field" name="day">${['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Giờ bắt đầu<input class="field" type="time" name="time" required></label><label>Giờ kết thúc<input class="field" type="time" name="end" required></label><label>Phòng học / ghi chú<input class="field" name="room" placeholder="Không bắt buộc"></label><div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Hủy</button><button class="btn">Lưu tiết học</button></div></form>`)}
+function saveLesson(e){e.preventDefault();lessons.push({id:Date.now(),...Object.fromEntries(new FormData(e.target))});closeModal();save();toast('Đã thêm tiết học')}
+function renderTimetable(){let day=document.getElementById('dayFilter')?.value||'all';let arr=lessons.filter(l=>day==='all'||l.day===day).sort((a,b)=>['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'].indexOf(a.day)-['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'].indexOf(b.day)||a.time.localeCompare(b.time));document.getElementById('allLessons').innerHTML=arr.length?arr.map(l=>`<div class="lesson"><div class="time">${l.time}<br><small>${l.end}</small></div><div><strong>${escapeHTML(l.subject)}</strong><small>${l.day} · ${escapeHTML(l.room||'')}</small></div><button class="btn danger small" onclick="deleteLesson(${l.id})">Xóa</button></div>`).join(''):'<div class="empty">Chưa có tiết học nào.</div>'}
+function deleteLesson(id){if(confirm('Xóa tiết học này?')){lessons=lessons.filter(l=>l.id!==id);save()}}
+function openSubject(){openModal(`<h2>Thêm môn học</h2><form class="form-grid" onsubmit="saveSubject(event)"><label>Tên môn học<input class="field" name="name" required placeholder="Ví dụ: Hóa học"></label><label>Mục tiêu<input class="field" name="goal" placeholder="Mục tiêu học tập"></label><label>Tiến độ hiện tại (%)<input class="field" type="number" name="progress" min="0" max="100" value="0"></label><div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Hủy</button><button class="btn">Lưu môn học</button></div></form>`)}
+function saveSubject(e){e.preventDefault();subjects.push({id:Date.now(),...Object.fromEntries(new FormData(e.target)) ,progress:Number(e.target.progress.value)});closeModal();save()}
+function renderSubjects(){document.getElementById('subjectGrid').innerHTML=subjects.length?subjects.map(s=>`<div class="subject"><div class="section-head"><h3>${escapeHTML(s.name)}</h3><button class="btn danger small" onclick="deleteSubject(${s.id})">×</button></div><p>${escapeHTML(s.goal||'Chưa đặt mục tiêu')}</p><div style="font-weight:750;margin-top:14px">${s.progress}%</div><div class="progress"><span style="width:${s.progress}%"></span></div></div>`).join(''):'<div class="empty">Bạn chưa thêm môn học nào.</div>'}
+function deleteSubject(id){if(confirm('Xóa môn học này?')){subjects=subjects.filter(s=>s.id!==id);save()}}
+function openExam(){openModal(`<h2>Thêm lịch kiểm tra</h2><form class="form-grid" onsubmit="saveExam(event)"><label>Môn học<input class="field" name="subject" required placeholder="Ví dụ: Vật lý"></label><label>Nội dung kiểm tra<input class="field" name="content" required placeholder="Chương / chủ đề"></label><label>Ngày kiểm tra<input class="field" type="date" name="date" min="${todayISO()}" required></label><div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Hủy</button><button class="btn">Lưu lịch</button></div></form>`)}
+function saveExam(e){e.preventDefault();exams.push({id:Date.now(),...Object.fromEntries(new FormData(e.target))});closeModal();save();toast('Đã thêm lịch kiểm tra')}
+function deleteExam(id){if(confirm('Xóa lịch kiểm tra này?')){exams=exams.filter(x=>x.id!==id);save()}}
+function renderExams(){let arr=[...exams].sort((a,b)=>a.date.localeCompare(b.date));document.getElementById('examRows').innerHTML=arr.length?arr.map(x=>`<tr><td>${escapeHTML(x.subject)}</td><td>${escapeHTML(x.content)}</td><td>${fmtDate(x.date)}</td><td>${daysLeft(x.date)<0?'Đã qua':daysLeft(x.date)===0?'Hôm nay':daysLeft(x.date)+' ngày'}</td><td><button class="btn danger small" onclick="deleteExam(${x.id})">Xóa</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Chưa có lịch kiểm tra.</td></tr>'}
+function renderDashboard(){let pending=tasks.filter(t=>!t.done),done=tasks.filter(t=>t.done),near=exams.filter(e=>daysLeft(e.date)>=0&&daysLeft(e.date)<=14);document.getElementById('statTasks').textContent=pending.length;document.getElementById('statDone').textContent=done.length;document.getElementById('statExams').textContent=near.length;document.getElementById('statSubjects').textContent=subjects.length;let pct=tasks.length?Math.round(done.length/tasks.length*100):0;document.getElementById('dailyPercent').textContent=pct+'%';document.getElementById('dailyBar').style.width=pct+'%';document.getElementById('dailyCount').textContent=done.length+'/'+tasks.length+' việc';document.getElementById('quickSubjects').textContent=subjects.length;document.getElementById('quickExams').textContent=exams.length;let top=[...pending].sort((a,b)=>({high:0,medium:1,low:2}[a.priority]-{high:0,medium:1,low:2}[b.priority])).slice(0,4);document.getElementById('dashboardTasks').innerHTML=top.length?top.map(taskHTML).join(''):'<div class="empty">Tuyệt vời! Bạn không còn nhiệm vụ nào.</div>';let dayName=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][new Date().getDay()];let todayLessons=lessons.filter(l=>l.day===dayName).sort((a,b)=>a.time.localeCompare(b.time));document.getElementById('todaySchedule').innerHTML=todayLessons.length?todayLessons.map(l=>`<div class="lesson"><div class="time">${l.time}</div><div><strong>${escapeHTML(l.subject)}</strong><small>${escapeHTML(l.room||'')}</small></div></div>`).join(''):'<div class="empty">Hôm nay chưa có tiết học nào được thêm.</div>';let upcoming=[...exams].filter(e=>daysLeft(e.date)>=0).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);document.getElementById('upcomingExams').innerHTML=upcoming.length?upcoming.map(e=>`<div class="task"><div class="task-main"><div class="task-title">${escapeHTML(e.subject)}</div><div class="task-meta">${escapeHTML(e.content)} · ${fmtDate(e.date)}</div></div><span class="pill">${daysLeft(e.date)===0?'Hôm nay':daysLeft(e.date)+' ngày nữa'}</span></div>`).join(''):'<div class="empty">Chưa có bài kiểm tra sắp tới.</div>'}
+function renderAll(){renderDashboard();renderTasks();renderTimetable();renderSubjects();renderExams()}
+document.getElementById('today').textContent=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+document.getElementById('greeting').textContent=(new Date().getHours()<11?'Chào buổi sáng!':new Date().getHours()<18?'Chào buổi chiều!':'Chào buổi tối!')+' Sẵn sàng học tập chưa?';
+renderAll();
+</script>
+</body></html>
